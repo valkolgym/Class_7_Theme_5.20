@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Turtle: лінії, кольори, текст</title>
+<meta name="claude:search" content="Навчальний сайт з Python для школярів: як у графічному модулі Turtle змінювати товщину і колір ліній, заливати фігури, використовувати hex-кольори, змінювати вигляд Черепашки, виводити текст. Є анімації, інтерактивний конструктор фігур із кодом, приклад прапора України та тест із 8 запитань.">
+<style>
+:root{--bg:#f3f7f2;--card:#fff;--ink:#1c2a24;--mut:#5a6b63;--ac:#1f7a5a;--ac2:#e0a100;--code:#14231d;--codeink:#d8f3e4;--line:#cfe0d6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a15;--card:#18271f;--ink:#e6f2ea;--mut:#9db3a8;--ac:#4fd3a0;--ac2:#f2c14e;--code:#0a120e;--codeink:#d8f3e4;--line:#2b4237;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a15;--card:#18271f;--ink:#e6f2ea;--mut:#9db3a8;--ac:#4fd3a0;--ac2:#f2c14e;--code:#0a120e;--codeink:#d8f3e4;--line:#2b4237;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Georgia,"Times New Roman",serif}
+h1,h2,h3,nav,button,label,.tag{font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif}
+header{padding:40px 20px 28px;text-align:center}
+h1{font-size:clamp(1.9rem,5vw,3rem);margin:.4em 0 .2em;line-height:1.15}
+header p{max-width:620px;margin:0 auto;color:var(--mut)}
+nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:10px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+nav a{color:var(--ink);text-decoration:none;padding:6px 12px;border-radius:20px;border:1px solid var(--line);font-size:.9rem}
+nav a:hover,nav a:focus-visible{background:var(--ac);color:var(--bg);outline:none}
+main{max-width:860px;margin:0 auto;padding:0 18px 60px}
+section{margin:44px 0}
+h2{font-size:1.7rem;margin:0 0 .5em;border-left:6px solid var(--ac);padding-left:12px}
+h3{margin:1.2em 0 .4em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+pre{background:var(--code);color:var(--codeink);padding:14px;border-radius:10px;overflow-x:auto;font:14px/1.5 Consolas,Menlo,monospace;margin:10px 0}
+code{font-family:Consolas,Menlo,monospace;background:var(--line);padding:1px 6px;border-radius:5px;font-size:.9em}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+.tw{overflow-x:auto}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.sw div{padding:14px 6px;border-radius:8px;text-align:center;font:600 .9rem Consolas,monospace;color:#fff;text-shadow:0 0 3px #000}
+.note{background:color-mix(in srgb,var(--ac2) 18%,var(--card));border-left:5px solid var(--ac2);padding:12px 14px;border-radius:8px;margin:14px 0}
+button{font-size:1rem;padding:9px 16px;border-radius:10px;border:2px solid var(--ac);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover,button:focus-visible{background:var(--ac);color:var(--bg);outline:none}
+.ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:10px}
+.ctl label{display:flex;gap:6px;align-items:center;font-size:.95rem}
+select,input[type=text]{font-size:1rem;padding:5px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+svg{max-width:100%;height:auto}
+.spin{animation:sp 24s linear infinite;transform-origin:150px 150px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.opt{display:block;width:100%;text-align:left;margin:7px 0}
+.ok{background:#2e9e6b!important;color:#fff!important;border-color:#2e9e6b}
+.bad{background:#c4493d!important;color:#fff!important;border-color:#c4493d}
+.why{margin:8px 0;font-size:.95rem;color:var(--mut)}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ac);transition:width .3s}
+footer{text-align:center;color:var(--mut);padding:20px;font-size:.9rem}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}svg animate,svg animateMotion{display:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+<svg width="220" height="220" viewBox="0 0 300 300" aria-label="Анімована спіраль із кольорових кіл">
+<g class="spin" fill="none" stroke-width="7">
+<circle cx="150" cy="100" r="50" stroke="#d62f2f"/><circle cx="150" cy="100" r="50" stroke="#f28c28" transform="rotate(45 150 150)"/>
+<circle cx="150" cy="100" r="50" stroke="#f2d600" transform="rotate(90 150 150)"/><circle cx="150" cy="100" r="50" stroke="#2e9e4f" transform="rotate(135 150 150)"/>
+<circle cx="150" cy="100" r="50" stroke="#1fa3d6" transform="rotate(180 150 150)"/><circle cx="150" cy="100" r="50" stroke="#2a3f9c" transform="rotate(225 150 150)"/>
+<circle cx="150" cy="100" r="50" stroke="#7b4fb0" transform="rotate(270 150 150)"/><circle cx="150" cy="100" r="50" stroke="#e66fb0" transform="rotate(315 150 150)"/>
+</g></svg>
+<h1>Черепашка в кольорі</h1>
+<p>Тема 20. Алгоритм створення зображень за допомогою графічного модуля Turtle: властивості ліній і фігур, кольори, вигляд Черепашки та текст.</p>
+</header>
+<nav><a href="#lines">Лінії</a><a href="#shapes">Заливка</a><a href="#colors">Кольори</a><a href="#turtle">Черепашка</a><a href="#text">Текст</a><a href="#lab">Конструктор</a><a href="#flag">Приклад</a><a href="#quiz">Тест</a></nav>
+<main>
+
+<section id="intro"><div class="card">
+<p>Ви вже знаєте основні функції модуля <code>Turtle</code>, вмієте визначати координати Черепашки та малювати графічні примітиви. Але всі малюнки були чорними. Модуль дозволяє змінювати властивості об’єктів графічного вікна й працювати з кольоровими зображеннями.</p>
+<p>Після цієї теми ви зможете: змінювати товщину та колір лінії, заливати фігури, користуватися hex-кольорами, міняти форму й розмір Черепашки, виводити текст.</p>
+</div></section>
+
+<section id="lines"><h2>Властивості ліній</h2>
+<p>Лінія — це слід Черепашки. У неї є <b>товщина</b> і <b>колір</b>. Товщину задають методом <code>pensize(n)</code> або <code>width(n)</code>, де <code>n</code> — натуральне число (<code>1</code> — найтонша лінія, яка діє за замовчуванням).</p>
+<pre><code>from turtle import *
+
+t1 = Turtle()
+t1.width(3)        # або t1.pensize(3)
+t1.forward(150)</code></pre>
+<div class="card">
+<h3>Спробуйте: товщина і колір лінії</h3>
+<div class="ctl"><label>Товщина <input type="range" id="lw" min="1" max="20" value="4"> <b id="lwv">4</b></label>
+<label>Колір <input type="color" id="lc" value="#2a3f9c"></label></div>
+<svg viewBox="0 0 400 60" width="100%"><line id="lline" x1="20" y1="30" x2="380" y2="30" stroke="#2a3f9c" stroke-width="4" stroke-linecap="round"/></svg>
+<pre><code id="lcode"></code></pre></div>
+<div class="tw"><table><tr><th>Функція</th><th>Опис</th></tr>
+<tr><td><code>pencolor(c)</code></td><td>Встановлює колір лінії, якою малює Черепашка.</td></tr>
+<tr><td><code>color(c)</code><br><code>color(c1, c2)</code></td><td>Задає одночасно колір лінії та заливки. Один аргумент — для лінії, два — для лінії та заливки.</td></tr>
+<tr><td><code>fillcolor(c)</code></td><td>Встановлює колір заливки замкнених фігур (кіл, прямокутників).</td></tr></table></div>
+</section>
+
+<section id="shapes"><h2>Властивості замкненої фігури</h2>
+<p>Замкнена фігура має три властивості: <b>товщину контуру</b>, <b>колір контуру</b> і <b>колір заливки</b>.</p>
+<div class="note">Сама по собі властивість заливки не працює. Малюйте фігуру між <code>begin_fill()</code> (початок заливання) та <code>end_fill()</code> (кінець: фігура заповнюється кольором).</div>
+<div class="grid">
+<div class="card"><b>Неправильно</b>
+<pre><code>t1.width(3)
+t1.color('red', 'yellow')
+t1.circle(60)</code></pre>
+<svg viewBox="0 0 140 140" width="140"><circle cx="70" cy="70" r="55" fill="none" stroke="#d62f2f" stroke-width="3"/></svg><p class="why">Є лише контур — заливки немає.</p></div>
+<div class="card"><b>Правильно</b>
+<pre><code>t1.width(3)
+t1.color('red', 'yellow')
+t1.begin_fill()
+t1.circle(60)
+t1.end_fill()</code></pre>
+<svg viewBox="0 0 140 140" width="140"><circle id="fc" cx="70" cy="70" r="55" fill="#f7e600" stroke="#d62f2f" stroke-width="3"><animate attributeName="fill" values="#ffffff00;#f7e600;#f7e600;#ffffff00" dur="4s" repeatCount="indefinite"/></circle></svg><p class="why">Контур червоний, заливка жовта (анімація показує момент заливання).</p></div>
+</div></section>
+
+<section id="colors"><h2>Кольори в Turtle</h2>
+<p>Базові кольори задають назвою англійською:</p>
+<div class="sw" id="sw"></div>
+<p>Усі відтінки доступні у форматі <b>hex</b>: код виду <code>#RRGGBB</code>. Оберіть відтінок на сайті-палітрі, скопіюйте код і вставте в програму.</p>
+<div class="card"><div class="ctl"><label>Hex-колір <input type="color" id="hx" value="#cd26bc"></label><b id="hxv">#CD26BC</b></div>
+<svg viewBox="0 0 140 140" width="120"><circle id="hxc" cx="70" cy="70" r="55" fill="#cd26bc" stroke="red" stroke-width="3"/></svg>
+<pre><code id="hxcode"></code></pre>
+<p class="why">Код #CD26BC — один із відтінків фіолетового (R=205, G=38, B=188).</p></div></section>
+
+<section id="turtle"><h2>Зміна властивостей Черепашки</h2>
+<p>Змінювати можна форму та розмір. Форму задає <code>shape('назва')</code>, розмір — <code>shapesize(n)</code>.</p>
+<div class="grid">
+<div class="card"><code>shape('turtle')</code><br><svg viewBox="0 0 60 60" width="60"><path d="M30 10l6 6 8-2-2 8 6 6-6 6 2 8-8-2-6 6-6-6-8 2 2-8-6-6 6-6-2-8 8 2z" fill="#222"/></svg></div>
+<div class="card"><code>shape('circle')</code><br><svg viewBox="0 0 60 60" width="60"><circle cx="30" cy="30" r="22" fill="#222"/></svg></div>
+<div class="card"><code>shape('square')</code><br><svg viewBox="0 0 60 60" width="60"><rect x="8" y="8" width="44" height="44" fill="#222"/></svg></div>
+<div class="card"><code>shape('arrow')</code><br><svg viewBox="0 0 60 60" width="60"><path d="M12 8l36 22-36 22z" fill="#222"/></svg></div>
+<div class="card"><code>shape('classic')</code><br><svg viewBox="0 0 60 60" width="60"><path d="M6 8l48 22-48 22 12-22z" fill="#222"/></svg></div>
+</div>
+<h3>Метод stamp()</h3>
+<p><code>stamp()</code> залишає на малюнку відбиток поточного положення та вигляду Черепашки — зручно для візуальних ефектів.</p>
+<pre><code>t1 = Turtle()
+t1.stamp()
+t1.goto(120, 0)
+t1.shapesize(2)
+t1.stamp()
+t1.goto(120, 120)
+t1.shape('turtle')
+t1.shapesize(3)
+t1.stamp()</code></pre>
+<svg viewBox="0 0 300 130" width="100%" aria-label="Відбитки Черепашки різного розміру">
+<g fill="#222"><polygon points="20,65 50,50 50,80"/><line x1="50" y1="65" x2="130" y2="65" stroke="#888"/><circle cx="130" cy="65" r="18"/><circle cx="130" cy="65" r="0"><animate attributeName="r" values="0;18" dur="1s" fill="freeze"/></circle><line x1="148" y1="65" x2="230" y2="65" stroke="#888"/><circle cx="230" cy="65" r="30"/></g></svg>
+<div class="card"><b>Анімація: Черепашка малює квадрат</b>
+<svg viewBox="0 0 220 220" width="220"><path id="sq" d="M40 180 H180 V40 H40 Z" fill="none" stroke="#1f7a5a" stroke-width="4" stroke-dasharray="560" stroke-dashoffset="560"><animate attributeName="stroke-dashoffset" values="560;0;0" keyTimes="0;.8;1" dur="5s" repeatCount="indefinite"/></path>
+<polygon points="-10,-8 10,0 -10,8" fill="#e0a100"><animateMotion dur="5s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;1" keyTimes="0;.8;1" calcMode="linear" path="M40 180 H180 V40 H40 Z"/></polygon></svg></div>
+</section>
+
+<section id="text"><h2>Атрибути тексту</h2>
+<p>Текст виводить метод <code>write()</code>. Спочатку вкажіть Черепашці місце, потім викличте метод. Ліва нижня точка текстової області — позиція Черепашки.</p>
+<pre><code>t1 = Turtle()
+t1.color('blue', 'red')
+t1.write('Hello world!', font=('Cambria', 36, 'bold'))</code></pre>
+<div class="tw"><table><tr><th>Атрибут</th><th>Опис</th></tr>
+<tr><td><code>text</code></td><td>Обов’язковий: текст для виведення.</td></tr>
+<tr><td><code>font=(шрифт, розмір, стиль)</code></td><td>Наприклад, ('Arial', 12, 'normal').</td></tr>
+<tr><td><code>align</code></td><td>Вирівнювання: 'left', 'center', 'right'.</td></tr>
+<tr><td><code>move</code></td><td>True — після тексту Черепашка зміщується вперед.</td></tr></table></div>
+<div class="card"><h3>Спробуйте</h3>
+<div class="ctl"><label>Текст <input type="text" id="tx" value="Hello world!"></label>
+<label>Розмір <input type="range" id="ts" min="14" max="48" value="30"></label>
+<label>Стиль <select id="tst"><option>normal</option><option selected>bold</option><option>italic</option></select></label>
+<label>align <select id="tal"><option>left</option><option selected>center</option><option>right</option></select></label></div>
+<svg viewBox="0 0 400 110" width="100%" style="border:1px solid var(--line);border-radius:8px"><line x1="200" y1="0" x2="200" y2="110" stroke="#999" stroke-dasharray="4"/><text id="tsv" x="200" y="70" fill="#2a3f9c"></text></svg>
+<pre><code id="tcode"></code></pre></div></section>
+
+<section id="lab"><h2>Конструктор фігури</h2>
+<p>Налаштуйте властивості й подивіться, який код створює таку фігуру.</p>
+<div class="card"><div class="ctl">
+<label>Фігура <select id="fg"><option value="sq">квадрат</option><option value="tr">трикутник</option><option value="ci">коло</option><option value="st">зірка</option></select></label>
+<label>Контур <input type="color" id="fo" value="#2a3f9c"></label>
+<label>Товщина <input type="range" id="fw" min="1" max="12" value="4"></label>
+<label><input type="checkbox" id="ff" checked> заливка <input type="color" id="fc2" value="#f28c28"></label></div>
+<svg viewBox="0 0 240 240" width="240" style="background:#fff;border-radius:8px"><g id="fgs"></g></svg>
+<pre><code id="fcode"></code></pre></div></section>
+
+<section id="flag"><h2>Приклад: прапор України</h2>
+<p>Вікно 600×360 жовтого кольору, зверху — блакитний прямокутник 600×180, унизу — підпис «Україна» з вирівнюванням center.</p>
+<svg viewBox="0 0 300 180" width="100%" style="max-width:420px;display:block"><rect width="300" height="90" fill="#3f51a8"/><rect y="90" width="300" height="90" fill="#f7e600"/><text x="150" y="160" text-anchor="middle" font-family="Trebuchet MS,Arial" font-weight="bold" font-size="26" fill="#3f51a8">Україна</text></svg>
+<pre><code>from turtle import *
+
+screen = Screen()
+screen.setup(600, 360)
+screen.bgcolor('yellow')
+t = Turtle()
+t.penup(); t.goto(-300, 0); t.pendown()
+t.color('#3F51A8')
+t.begin_fill()
+for i in range(2):
+    t.forward(600); t.left(90)
+    t.forward(180); t.left(90)
+t.end_fill()
+t.penup(); t.goto(0, -160)
+t.write('Україна', align='center', font=('Arial', 28, 'bold'))</code></pre>
+<p class="why">Завдання для практичної роботи: намалюйте прапор іншої країни (наприклад, Бельгії чи Фінляндії) з підписом знизу по центру.</p></section>
+
+<section id="quiz"><h2>Перевірте себе</h2><div class="card" id="qz"></div></section>
+</main>
+<footer>Підручник, тема 20 · розділ «Графічне програмування»</footer>
+<script>
+const $=id=>document.getElementById(id);
+// лінії
+function upL(){const w=$('lw').value,c=$('lc').value;$('lwv').textContent=w;$('lline').setAttribute('stroke-width',w);$('lline').setAttribute('stroke',c);
+$('lcode').textContent="t1 = Turtle()\nt1.width("+w+")\nt1.pencolor('"+c+"')\nt1.forward(150)"}
+['lw','lc'].forEach(i=>$(i).oninput=upL);upL();
+// кольори
+[['black','#231f20'],['yellow','#f7e600'],['red','#d62f2f'],['green','#88c86a'],['blue','#2a3f9c'],['white','#ffffff'],['orange','#f58a58'],['purple','#6a5ca8'],['pink','#f2008d'],['brown','#6b6b3a'],['gray','#999a9d'],['cyan','#00b2ec']].forEach(([n,c])=>{const d=document.createElement('div');d.textContent=n;d.style.background=c;if(n=='white'||n=='yellow'){d.style.color='#222';d.style.textShadow='none'}$('sw').appendChild(d)});
+function upH(){const h=$('hx').value;$('hxv').textContent=h.toUpperCase();$('hxc').setAttribute('fill',h);
+$('hxcode').textContent="t1.width(3)\nt1.color('red', '"+h.toUpperCase()+"')\nt1.begin_fill()\nt1.circle(60)\nt1.end_fill()"}
+$('hx').oninput=upH;upH();
+// текст
+function upT(){const t=$('tsv');t.textContent=$('tx').value;t.setAttribute('font-size',$('ts').value);t.setAttribute('font-family','Arial');
+const s=$('tst').value;t.setAttribute('font-weight',s=='bold'?'bold':'normal');t.setAttribute('font-style',s=='italic'?'italic':'normal');
+const a=$('tal').value;t.setAttribute('text-anchor',a=='left'?'start':a=='right'?'end':'middle');
+$('tcode').textContent="t1.write('"+$('tx').value.replace(/'/g,"\\'")+"',\n         font=('Arial', "+$('ts').value+", '"+s+"'),\n         align='"+a+"')"}
+['tx','ts','tst','tal'].forEach(i=>$(i).oninput=upT);upT();
+// конструктор
+function upF(){const f=$('fg').value,o=$('fo').value,w=$('fw').value,fl=$('ff').checked,fc=$('fc2').value;
+const at=`fill="${fl?fc:'none'}" stroke="${o}" stroke-width="${w}" stroke-linejoin="round"`;let sh,py;
+if(f=='sq'){sh=`<rect x="60" y="60" width="120" height="120" ${at}/>`;py="for i in range(4):\n    t1.forward(100)\n    t1.left(90)"}
+if(f=='tr'){sh=`<polygon points="60,180 180,180 120,76" ${at}/>`;py="for i in range(3):\n    t1.forward(100)\n    t1.left(120)"}
+if(f=='ci'){sh=`<circle cx="120" cy="120" r="65" ${at}/>`;py="t1.circle(60)"}
+if(f=='st'){let p=[];for(let i=0;i<5;i++){const a=(-90+i*144)*Math.PI/180;p.push((120+80*Math.cos(a)).toFixed(0)+','+(125+80*Math.sin(a)).toFixed(0))}
+sh=`<polygon points="${p.join(' ')}" ${at}/>`;py="for i in range(5):\n    t1.forward(120)\n    t1.right(144)"}
+$('fgs').innerHTML=sh;
+$('fcode').textContent="t1 = Turtle()\nt1.width("+w+")\n"+(fl?"t1.color('"+o+"', '"+fc+"')\nt1.begin_fill()\n":"t1.pencolor('"+o+"')\n")+py+"\n"+(fl?"t1.end_fill()":"")}
+['fg','fo','fw','ff','fc2'].forEach(i=>$(i).oninput=upF);upF();
+// тест
+const Q=[
+["Який метод задає товщину лінії?",["colorsize(n)","pensize(n) або width(n)","linewidth[n]","thick(n)"],1,"Для товщини використовують pensize(n) або width(n); 1 — найтонша лінія."],
+["Що робить t1.color('red', 'yellow')?",["Лінія жовта, заливка червона","Обидва кольори червоні","Лінія червона, заливка жовта","Задає колір вікна"],2,"Перший аргумент — колір лінії, другий — колір заливки."],
+["Що потрібно, щоб фігура справді заповнилась кольором?",["Лише fillcolor()","Намалювати її між begin_fill() і end_fill()","Збільшити товщину лінії","Викликати stamp()"],1,"Без begin_fill() та end_fill() заливка не спрацює."],
+["Який запис задає hex-колір?",["color('CD26BC')","color('#CD26BC')","color(#CD26BC)","color('hex: CD26BC')"],1,"Hex-код записують рядком із символом # на початку."],
+["Як змінити форму Черепашки на «черепашку»?",["t1.shape('turtle')","t1.shapesize('turtle')","t1.form('turtle')","t1.turtle()"],0,"Форму змінює shape('назва'), розмір — shapesize(n)."],
+["Яка функція виводить текст на малюнок?",["print()","text()","write()","stamp()"],2,"Текст у Turtle виводить метод write()."],
+["Що означає move=True в write()?",["Текст рухається","Після тексту Черепашка зміщується вперед","Текст зникає","Текст вирівнюється вправо"],1,"move — логічний атрибут: чи переміщувати Черепашку після виведення тексту."],
+["Для чого використовують stamp()?",["Для стирання малюнка","Щоб залишити відбиток Черепашки в поточній точці","Щоб зберегти файл","Щоб змінити колір фону"],1,"stamp() залишає відбиток положення і вигляду Черепашки."]];
+let qi=0,sc=0;
+function show(){const c=$('qz');if(qi>=Q.length){const p=Math.round(sc/Q.length*100);c.innerHTML=`<h3>Результат: ${sc} із ${Q.length}</h3><div class="bar"><i style="width:${p}%"></i></div><p>${p>=75?'Відмінно! Ви добре засвоїли тему.':p>=50?'Непогано. Перечитайте розділи, де були помилки.':'Варто повторити матеріал і спробувати ще раз.'}</p><button id="rs">Пройти ще раз</button>`;$('rs').onclick=()=>{qi=0;sc=0;show()};return}
+const q=Q[qi];c.innerHTML=`<div class="bar"><i style="width:${qi/Q.length*100}%"></i></div><p><b>Питання ${qi+1} з ${Q.length}.</b> ${q[0]}</p>`;
+const box=document.createElement('div');q[1].forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=()=>{[...box.children].forEach((x,j)=>{x.disabled=true;if(j==q[2])x.classList.add('ok')});if(i==q[2])sc++;else b.classList.add('bad');const w=document.createElement('p');w.className='why';w.textContent=(i==q[2]?'Правильно! ':'Не зовсім. ')+q[3];const n=document.createElement('button');n.textContent=qi==Q.length-1?'Показати результат':'Далі';n.onclick=()=>{qi++;show()};c.append(w,n)};box.appendChild(b)});c.appendChild(box)}
+show();
+</script>
+</body>
+</html>
